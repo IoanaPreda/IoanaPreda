@@ -1,16 +1,24 @@
-## Hi there 👋
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/aquarium-light.svg" />
+  <img src="assets/aquarium-dark.svg" width="100%" alt="Ioana Preda's repositories as fish in an aquarium" />
+</picture>
 
-<!--
-**IoanaPreda/IoanaPreda** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<sub>Every fish is one of my repositories; the bigger ones have more stars. The tank refreshes daily.</sub>
 
-Here are some ideas to get you started:
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/keeper-light.svg" />
+  <img src="assets/keeper-dark.svg" width="100%" alt="Ioana Preda: data scientist, London" />
+</picture>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<a href="https://github.com/IoanaPreda/credible-passer"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/specimen-1-light.svg" />
+  <img src="assets/specimen-1-dark.svg" width="49%" alt="credible-passer: passer ratings in women's football" />
+</picture></a>
+<a href="https://github.com/IoanaPreda/runners-injury"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/specimen-2-light.svg" />
+  <img src="assets/specimen-2-dark.svg" width="49%" alt="RunSignal: injury-risk analytics for runners" />
+</picture></a>
+<a href="https://github.com/IoanaPreda/plant-watering-system"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/specimen-3-light.svg" />
+  <img src="assets/specimen-3-dark.svg" width="49%" alt="plant-watering-system: ESP32 and Android over MQTT" />
+</picture></a>

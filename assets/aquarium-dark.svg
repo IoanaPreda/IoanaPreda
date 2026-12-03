@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="IoanaPreda repositories as fish in an aquarium">
+<style>
+    .swimR { animation: swimR var(--d) linear infinite; animation-delay: var(--dl); }
+    .swimL { animation: swimL var(--d) linear infinite; animation-delay: var(--dl); }
+    @keyframes swimR { from { transform: translateX(-160px); } to { transform: translateX(1160px); } }
+    @keyframes swimL { from { transform: translateX(1160px); } to { transform: translateX(-160px); } }
+    .bob { animation: bob var(--b) ease-in-out infinite alternate; }
+    @keyframes bob { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+    .tail { transform-box: fill-box; transform-origin: 100% 50%; animation: wag .6s ease-in-out infinite alternate; }
+    @keyframes wag { from { transform: scaleY(1); } to { transform: scaleY(.7); } }
+    .weed { transform-box: fill-box; transform-origin: 50% 100%; animation: sway var(--s) ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+    .bub { animation: rise var(--r) linear infinite; animation-delay: var(--rd); }
+    @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .8; } 100% { transform: translateY(-360px); opacity: 0; } }
+    .ray { animation: shimmer 7s ease-in-out infinite alternate; }
+    @keyframes shimmer { from { opacity: .4; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f3a"/><stop offset="1" stop-color="#14365c"/></linearGradient><clipPath id="c"><rect width="1000" height="420" rx="22"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="1000" height="420" fill="url(#w)"/>
+<polygon class="ray" points="120,0 190,0 130,360 50,360" fill="#ffffff" fill-opacity="0.05"/>
+<polygon class="ray" points="330,0 400,0 340,360 260,360" fill="#ffffff" fill-opacity="0.05"/>
+<polygon class="ray" points="560,0 630,0 570,360 490,360" fill="#ffffff" fill-opacity="0.05"/>
+<polygon class="ray" points="780,0 850,0 790,360 710,360" fill="#ffffff" fill-opacity="0.05"/>
+<path class="weed" style="--s:3.0s" d="M31.7,364 C21.2,331.6 42.1,303.1 27.5,273.8" stroke="#4fae7b" stroke-width="4.3" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:2.6s" d="M57.6,364 C48.1,349.6 67.2,339.1 53.8,328.4" stroke="#4fae7b" stroke-width="4.2" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:3.9s" d="M91.6,364 C82.3,318.1 101.0,276.1 87.9,232.9" stroke="#4fae7b" stroke-width="5.4" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:2.5s" d="M126.3,364 C137.1,356.2 115.4,352.3 130.6,348.4" stroke="#4fae7b" stroke-width="5.6" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:4.0s" d="M162.0,364 C154.7,356.5 169.3,352.9 159.1,349.3" stroke="#4fae7b" stroke-width="4.2" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:3.7s" d="M190.6,364 C201.7,327.1 179.5,294.1 195.1,260.2" stroke="#4fae7b" stroke-width="5.6" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:3.1s" d="M227.2,364 C233.7,355.9 220.8,351.9 229.8,347.7" stroke="#4fae7b" stroke-width="5.3" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:3.9s" d="M261.5,364 C271.0,331.6 252.1,303.1 265.3,273.8" stroke="#4fae7b" stroke-width="4.1" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:4.2s" d="M286.0,364 C298.0,304.6 274.1,249.1 290.8,192.0" stroke="#4fae7b" stroke-width="5.7" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:3.2s" d="M320.3,364 C327.3,356.2 313.3,352.3 323.1,348.4" stroke="#4fae7b" stroke-width="5.3" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:2.8s" d="M356.6,364 C346.9,327.1 366.2,294.1 352.7,260.2" stroke="#4fae7b" stroke-width="5.5" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:4.4s" d="M382.5,364 C390.1,345.1 374.9,330.1 385.6,314.7" stroke="#4fae7b" stroke-width="5.4" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:2.6s" d="M415.6,364 C408.2,356.5 423.0,353.0 412.7,349.4" stroke="#4fae7b" stroke-width="4.6" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:3.5s" d="M448.6,364 C455.9,356.8 441.3,353.6 451.5,350.3" stroke="#4fae7b" stroke-width="5.8" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:3.0s" d="M485.5,364 C477.9,318.1 493.1,276.1 482.5,232.9" stroke="#4fae7b" stroke-width="5.1" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:3.3s" d="M513.4,364 C524.7,318.1 502.0,276.1 517.9,232.9" stroke="#4fae7b" stroke-width="4.4" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:4.2s" d="M554.6,364 C544.1,356.0 565.1,352.0 550.4,347.9" stroke="#4fae7b" stroke-width="4.3" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:3.3s" d="M577.0,364 C586.5,345.1 567.4,330.1 580.8,314.7" stroke="#4fae7b" stroke-width="5.2" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:2.7s" d="M613.1,364 C603.0,356.7 623.1,353.4 609.0,350.0" stroke="#4fae7b" stroke-width="5.8" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:3.4s" d="M648.9,364 C655.5,327.1 642.2,294.1 651.5,260.2" stroke="#4fae7b" stroke-width="4.9" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:4.0s" d="M683.7,364 C695.6,318.1 671.9,276.1 688.5,232.9" stroke="#4fae7b" stroke-width="5.0" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:4.0s" d="M706.0,364 C699.0,355.7 712.9,351.4 703.2,347.0" stroke="#4fae7b" stroke-width="5.1" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:3.5s" d="M746.4,364 C736.9,304.6 756.0,249.1 742.6,192.0" stroke="#4fae7b" stroke-width="4.2" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:3.0s" d="M773.9,364 C781.3,354.8 766.4,349.5 776.8,344.1" stroke="#4fae7b" stroke-width="5.1" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:4.5s" d="M802.9,364 C813.8,345.1 792.0,330.1 807.2,314.7" stroke="#4fae7b" stroke-width="5.1" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:2.8s" d="M835.9,364 C847.5,304.6 824.2,249.1 840.5,192.0" stroke="#4fae7b" stroke-width="5.1" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:3.3s" d="M874.0,364 C863.8,354.8 884.3,349.6 869.9,344.3" stroke="#4fae7b" stroke-width="5.3" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path class="weed" style="--s:2.9s" d="M903.7,364 C910.4,304.6 896.9,249.1 906.3,192.0" stroke="#4fae7b" stroke-width="4.7" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:2.5s" d="M938.6,364 C929.1,304.6 948.2,249.1 934.8,192.0" stroke="#4fae7b" stroke-width="5.4" fill="none" stroke-linecap="round" opacity="1.00"/>
+<path class="weed" style="--s:4.2s" d="M964.7,364 C953.3,318.1 976.1,276.1 960.1,232.9" stroke="#4fae7b" stroke-width="4.1" fill="none" stroke-linecap="round" opacity="1.00"/>
+<g class="swimR" style="--d:35.4s;--dl:-7.6s"><g transform="translate(0,64.8)"><g class="bob" style="--b:1.8s"><path class="tail" d="M-41.2,0 L-67.3,-25.1 Q-56.4,0 -67.3,25.1 Z" fill="#3572A5"/><path d="M45.6,0 Q23.9,-28.3 -19.5,-19.1 Q-45.6,-11.4 -45.6,0 Q-45.6,11.4 -19.5,19.1 Q23.9,28.3 45.6,0 Z" fill="#3572A5"/><path d="M-2.2,-18.2 Q6.5,-38.7 17.4,-21.0 Z" fill="#3572A5" opacity="0.85"/><circle cx="28.2" cy="-3.6" r="4.3" fill="#0d1117"/><circle cx="29.3" cy="-5.0" r="1.4" fill="#fff"/><rect x="-19.5" y="-13.0" width="26.0" height="26.0" rx="3.1" fill="#fff" opacity="0.92"/><text x="-6.5" y="5.7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700" font-size="16.1" text-anchor="middle" fill="#3572A5">Py</text><text y="59.6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" text-anchor="middle" fill="#e6f1fb" opacity="0.9">credible-passer</text></g></g></g>
+<g class="swimL" style="--d:34.0s;--dl:-16.1s"><g transform="translate(0,123.7)"><g class="bob" style="--b:2.5s"><g transform="scale(-1,1)"><path class="tail" d="M-38.8,0 L-63.3,-23.6 Q-53.1,0 -63.3,23.6 Z" fill="#3572A5"/><path d="M42.9,0 Q22.5,-26.6 -18.4,-18.0 Q-42.9,-10.7 -42.9,0 Q-42.9,10.7 -18.4,18.0 Q22.5,26.6 42.9,0 Z" fill="#3572A5"/><path d="M-2.0,-17.2 Q6.1,-36.5 16.3,-19.7 Z" fill="#3572A5" opacity="0.85"/><circle cx="26.6" cy="-3.4" r="4.1" fill="#0d1117"/><circle cx="27.6" cy="-4.7" r="1.3" fill="#fff"/></g><rect x="-6.1" y="-12.3" width="24.5" height="24.5" rx="2.9" fill="#fff" opacity="0.92"/><text x="6.1" y="5.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700" font-size="15.2" text-anchor="middle" fill="#3572A5">Py</text><text y="56.9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" text-anchor="middle" fill="#e6f1fb" opacity="0.9">runners-injury</text></g></g></g>
+<g class="swimR" style="--d:28.7s;--dl:-2.8s"><g transform="translate(0,166.1)"><g class="bob" style="--b:2.1s"><path class="tail" d="M-35.4,0 L-57.8,-21.5 Q-48.5,0 -57.8,21.5 Z" fill="#f34b7d"/><path d="M39.2,0 Q20.5,-24.3 -16.8,-16.4 Q-39.2,-9.8 -39.2,0 Q-39.2,9.8 -16.8,16.4 Q20.5,24.3 39.2,0 Z" fill="#f34b7d"/><path d="M-1.9,-15.7 Q5.6,-33.3 14.9,-18.0 Z" fill="#f34b7d" opacity="0.85"/><circle cx="24.2" cy="-3.1" r="3.7" fill="#0d1117"/><circle cx="25.2" cy="-4.3" r="1.2" fill="#fff"/><rect x="-16.8" y="-11.2" width="22.4" height="22.4" rx="2.7" fill="#fff" opacity="0.92"/><text x="-5.6" y="4.9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700" font-size="9.8" text-anchor="middle" fill="#f34b7d">C++</text><text y="53.2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" text-anchor="middle" fill="#e6f1fb" opacity="0.9">plant-watering-system</text></g></g></g>
+<g class="swimL" style="--d:26.0s;--dl:-19.0s"><g transform="translate(0,203.5)"><g class="bob" style="--b:2.4s"><g transform="scale(-1,1)"><path class="tail" d="M-17.5,0 L-28.5,-10.6 Q-23.9,0 -28.5,10.6 Z" fill="#663399"/><path d="M19.3,0 Q10.1,-12.0 -8.3,-8.1 Q-19.3,-4.8 -19.3,0 Q-19.3,4.8 -8.3,8.1 Q10.1,12.0 19.3,0 Z" fill="#663399"/><path d="M-0.9,-7.7 Q2.8,-16.4 7.4,-8.9 Z" fill="#663399" opacity="0.85"/><circle cx="12.0" cy="-1.5" r="2.2" fill="#0d1117"/><circle cx="12.4" cy="-2.1" r="0.8" fill="#fff"/></g><rect x="-2.8" y="-5.5" width="11.0" height="11.0" rx="1.3" fill="#fff" opacity="0.92"/><text x="2.8" y="2.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700" font-size="4.9" text-anchor="middle" fill="#663399">CSS</text><text y="33.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" text-anchor="middle" fill="#e6f1fb" opacity="0.9">css-exercises</text></g></g></g>
+<g class="swimR" style="--d:21.9s;--dl:-8.8s"><g transform="translate(0,259.7)"><g class="bob" style="--b:2.0s"><path class="tail" d="M-17.5,0 L-28.5,-10.6 Q-23.9,0 -28.5,10.6 Z" fill="#f1e05a"/><path d="M19.3,0 Q10.1,-12.0 -8.3,-8.1 Q-19.3,-4.8 -19.3,0 Q-19.3,4.8 -8.3,8.1 Q10.1,12.0 19.3,0 Z" fill="#f1e05a"/><path d="M-0.9,-7.7 Q2.8,-16.4 7.4,-8.9 Z" fill="#f1e05a" opacity="0.85"/><circle cx="12.0" cy="-1.5" r="2.2" fill="#0d1117"/><circle cx="12.4" cy="-2.1" r="0.8" fill="#fff"/><rect x="-8.3" y="-5.5" width="11.0" height="11.0" rx="1.3" fill="#fff" opacity="0.92"/><text x="-2.8" y="2.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="700" font-size="6.8" text-anchor="middle" fill="#0d1117">JS</text><text y="33.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" text-anchor="middle" fill="#e6f1fb" opacity="0.9">javascript-exercises</text></g></g></g>
+<circle class="bub" style="--r:7.1s;--rd:-5.4s" cx="847.2" cy="358" r="2.9" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:7.5s;--rd:-11.1s" cx="425.0" cy="358" r="3.0" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:9.3s;--rd:-0.6s" cx="445.4" cy="358" r="5.0" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:11.8s;--rd:-11.1s" cx="979.3" cy="358" r="4.9" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:8.9s;--rd:-2.6s" cx="834.7" cy="358" r="2.6" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:8.3s;--rd:-11.8s" cx="405.0" cy="358" r="2.2" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:8.7s;--rd:-5.1s" cx="274.6" cy="358" r="4.7" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:9.3s;--rd:-8.6s" cx="939.0" cy="358" r="5.5" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:11.8s;--rd:-7.0s" cx="168.6" cy="358" r="3.0" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:6.3s;--rd:-7.0s" cx="540.5" cy="358" r="4.6" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:6.9s;--rd:-11.5s" cx="502.7" cy="358" r="5.0" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:9.6s;--rd:-8.1s" cx="96.9" cy="358" r="2.7" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:11.3s;--rd:-3.0s" cx="245.8" cy="358" r="2.4" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:8.5s;--rd:-7.0s" cx="590.7" cy="358" r="4.2" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:7.2s;--rd:-8.6s" cx="521.9" cy="358" r="5.3" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:10.0s;--rd:-3.6s" cx="249.1" cy="358" r="3.4" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:6.4s;--rd:-5.5s" cx="323.5" cy="358" r="4.6" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:6.4s;--rd:-2.6s" cx="978.5" cy="358" r="5.5" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:11.3s;--rd:-10.6s" cx="274.6" cy="358" r="5.3" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:11.0s;--rd:-8.4s" cx="374.7" cy="358" r="2.6" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:9.9s;--rd:-0.1s" cx="607.2" cy="358" r="5.5" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:10.0s;--rd:-11.3s" cx="804.4" cy="358" r="3.0" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:6.6s;--rd:-6.6s" cx="148.9" cy="358" r="2.4" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:10.3s;--rd:-2.4s" cx="281.5" cy="358" r="4.1" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:8.9s;--rd:-10.9s" cx="628.9" cy="358" r="2.9" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:8.5s;--rd:-3.3s" cx="832.3" cy="358" r="2.3" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:9.8s;--rd:-3.1s" cx="23.4" cy="358" r="4.7" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:8.6s;--rd:-0.1s" cx="731.6" cy="358" r="3.9" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:11.4s;--rd:-6.5s" cx="92.2" cy="358" r="5.1" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:6.9s;--rd:-1.5s" cx="821.2" cy="358" r="4.0" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:10.8s;--rd:-10.3s" cx="315.9" cy="358" r="5.1" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:7.5s;--rd:-1.2s" cx="883.0" cy="358" r="2.7" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:8.4s;--rd:-7.4s" cx="768.9" cy="358" r="5.1" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:11.2s;--rd:-11.7s" cx="168.4" cy="358" r="5.3" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:6.1s;--rd:-8.8s" cx="798.3" cy="358" r="5.1" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<circle class="bub" style="--r:10.8s;--rd:-10.4s" cx="338.9" cy="358" r="5.3" fill="none" stroke="#a5d8ff" stroke-width="1.3"/>
+<path d="M0,360 Q200.0,346 450.0,356 T1000,352 V420 H0 Z" fill="#6b5a44"/>
+<circle cx="811" cy="380" r="2.1" fill="#7d6a50"/>
+<circle cx="108" cy="408" r="2.2" fill="#7d6a50"/>
+<circle cx="222" cy="406" r="1.6" fill="#7d6a50"/>
+<circle cx="305" cy="405" r="1.3" fill="#7d6a50"/>
+<circle cx="24" cy="377" r="1.5" fill="#7d6a50"/>
+<circle cx="864" cy="412" r="1.4" fill="#7d6a50"/>
+<circle cx="641" cy="386" r="2.4" fill="#7d6a50"/>
+<circle cx="536" cy="411" r="1.2" fill="#7d6a50"/>
+<circle cx="970" cy="376" r="2.3" fill="#7d6a50"/>
+<circle cx="265" cy="373" r="1.6" fill="#7d6a50"/>
+<circle cx="729" cy="382" r="1.8" fill="#7d6a50"/>
+<circle cx="511" cy="386" r="1.8" fill="#7d6a50"/>
+<circle cx="255" cy="401" r="1.0" fill="#7d6a50"/>
+<circle cx="926" cy="393" r="2.0" fill="#7d6a50"/>
+<circle cx="742" cy="399" r="1.5" fill="#7d6a50"/>
+<circle cx="70" cy="399" r="1.5" fill="#7d6a50"/>
+<circle cx="314" cy="407" r="2.0" fill="#7d6a50"/>
+<circle cx="300" cy="382" r="1.6" fill="#7d6a50"/>
+<circle cx="402" cy="382" r="1.2" fill="#7d6a50"/>
+<circle cx="420" cy="411" r="1.9" fill="#7d6a50"/>
+<circle cx="903" cy="396" r="1.4" fill="#7d6a50"/>
+<circle cx="548" cy="368" r="1.4" fill="#7d6a50"/>
+<circle cx="430" cy="395" r="1.9" fill="#7d6a50"/>
+<circle cx="465" cy="388" r="1.3" fill="#7d6a50"/>
+<circle cx="473" cy="409" r="2.1" fill="#7d6a50"/>
+<circle cx="170" cy="372" r="1.7" fill="#7d6a50"/>
+<circle cx="633" cy="383" r="2.1" fill="#7d6a50"/>
+<circle cx="751" cy="399" r="1.3" fill="#7d6a50"/>
+<circle cx="199" cy="369" r="1.3" fill="#7d6a50"/>
+<circle cx="475" cy="407" r="1.1" fill="#7d6a50"/>
+<circle cx="414" cy="397" r="1.3" fill="#7d6a50"/>
+<circle cx="696" cy="391" r="1.3" fill="#7d6a50"/>
+<circle cx="656" cy="368" r="2.1" fill="#7d6a50"/>
+<circle cx="770" cy="373" r="1.6" fill="#7d6a50"/>
+<circle cx="176" cy="412" r="1.7" fill="#7d6a50"/>
+<circle cx="50" cy="379" r="2.2" fill="#7d6a50"/>
+<circle cx="456" cy="405" r="1.9" fill="#7d6a50"/>
+<circle cx="988" cy="395" r="2.3" fill="#7d6a50"/>
+<circle cx="891" cy="396" r="2.0" fill="#7d6a50"/>
+<circle cx="505" cy="406" r="1.8" fill="#7d6a50"/>
+<text x="28" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" letter-spacing="2" fill="#cfe3f5">AQUARIUM · @IOANAPREDA</text>
+<text x="976" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" text-anchor="end" fill="#cfe3f5" opacity=".85">fish = repos, by stars · seaweed = contributions · bubbles = the last 30 days</text>
+</g></svg>
