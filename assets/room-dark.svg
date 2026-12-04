@@ -92,8 +92,8 @@
 <circle cx="636.0" cy="87.0" r="1.6" fill="#2a1c13"/>
 <circle cx="614.0" cy="109.0" r="1.6" fill="#2a1c13"/>
 <circle cx="592.0" cy="87.0" r="1.6" fill="#2a1c13"/>
-<g class="hh"><line x1="614" y1="87" x2="614" y2="74" stroke="#2a1c13" stroke-width="3.6" stroke-linecap="round" transform="rotate(306 614 87)"/></g>
-<g class="mh"><line x1="614" y1="87" x2="614" y2="67" stroke="#2a1c13" stroke-width="2.6" stroke-linecap="round" transform="rotate(72 614 87)"/></g>
+<g class="hh"><line x1="614" y1="87" x2="614" y2="74" stroke="#2a1c13" stroke-width="3.6" stroke-linecap="round" transform="rotate(307 614 87)"/></g>
+<g class="mh"><line x1="614" y1="87" x2="614" y2="67" stroke="#2a1c13" stroke-width="2.6" stroke-linecap="round" transform="rotate(84 614 87)"/></g>
 <circle cx="614" cy="87" r="2.6" fill="#c8613f"/>
 <rect x="680" y="173" width="240" height="10" rx="3" fill="#5e4130"/><rect x="684" y="183" width="232" height="3" fill="#000" opacity=".12"/>
 <rect x="680" y="254" width="240" height="10" rx="3" fill="#5e4130"/><rect x="684" y="264" width="232" height="3" fill="#000" opacity=".12"/>
