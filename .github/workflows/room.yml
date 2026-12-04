@@ -1,4 +1,4 @@
-name: Refresh aquarium
+name: Refresh room
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:        # lets you run it by hand from the Actions tab
   push:
     paths:
-      - "scripts/generate_aquarium.py"
+      - "scripts/generate_room.py"
 
 permissions:
   contents: write
@@ -22,11 +22,11 @@ jobs:
       - name: Generate SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/generate_aquarium.py
+        run: python scripts/generate_room.py
       - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
-          git diff --cached --quiet || git commit -m "Refresh aquarium"
+          git diff --cached --quiet || git commit -m "Refresh room"
           git push
