@@ -9,17 +9,17 @@
   Data scientist turning clinical lab data into pipelines people can trust. Sports analytics and ESP32 tinkering on the side.
 </p>
 
-<a href="https://github.com/IoanaPreda/credible-passer"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-1-dark.svg" />
-  <img src="assets/frame-1-light.svg" width="32%" alt="credible-passer: Rates passers in women's football by completion above expectation, with honest uncertainty on every rating." />
-</picture></a>
 <a href="https://github.com/IoanaPreda/runners-injury"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-2-dark.svg" />
-  <img src="assets/frame-2-light.svg" width="32%" alt="RunSignal: Injury-risk analytics for runners: wearable, wellness and food-photo data in, a daily readiness score out." />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-1-dark.svg" />
+  <img src="assets/frame-1-light.svg" width="32%" alt="RunSignal: Injury-risk analytics for runners: wearable, wellness and food-photo data in, a daily readiness score out." />
 </picture></a>
 <a href="https://github.com/IoanaPreda/plant-watering-system"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-2-dark.svg" />
+  <img src="assets/frame-2-light.svg" width="32%" alt="plant-watering-system: ESP32 firmware and an Android app for remote soil-moisture monitoring and pump control over MQTT." />
+</picture></a>
+<a href="https://github.com/IoanaPreda/credible-passer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/frame-3-dark.svg" />
-  <img src="assets/frame-3-light.svg" width="32%" alt="plant-watering-system: ESP32 firmware and an Android app for remote soil-moisture monitoring and pump control over MQTT." />
+  <img src="assets/frame-3-light.svg" width="32%" alt="credible-passer: Rates passers in women's football by completion above expectation, with honest uncertainty on every rating." />
 </picture></a>
 <!-- room:end -->
 
