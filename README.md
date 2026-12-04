@@ -22,5 +22,3 @@
   <img src="assets/frame-3-light.svg" width="32%" alt="credible-passer: Rates passers in women's football by completion above expectation, with honest uncertainty on every rating." />
 </picture></a>
 <!-- room:end -->
-
-<sub>The room redraws itself every morning from my GitHub data: books are repositories, the plant grows with recent commits, and the clock shows when it last refreshed (UTC). Daytime in light mode, night-time in dark mode.</sub>
