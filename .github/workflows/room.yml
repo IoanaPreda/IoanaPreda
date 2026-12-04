@@ -7,9 +7,14 @@ on:
   push:
     paths:
       - "scripts/generate_room.py"
+      - ".github/workflows/room.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: refresh-room
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -27,6 +32,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
-          git diff --cached --quiet || git commit -m "Refresh room"
+          git add assets README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh room"
+          git pull --rebase
           git push

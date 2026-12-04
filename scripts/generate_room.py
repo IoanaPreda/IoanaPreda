@@ -11,8 +11,15 @@ The room is drawn from live GitHub data:
   * the envelope badge          = followers
   * the clock                   = the time of the last refresh (UTC)
 
-It writes a daytime (light) and night-time (dark) room plus one framed
-card per featured repo. Standard library only, so the Action needs no installs.
+It writes a daytime (light) and night-time (dark) room, one framed card per
+featured repo, and rewrites the block between the room markers in README.md.
+Standard library only, so the Action needs no installs.
+
+Where the text comes from (GitHub first, the settings below only fill gaps):
+  * frames / cards  = your pinned repositories, else FEATURED below
+  * descriptions    = each repo's GitHub "About" description, else OVERRIDES
+  * tagline         = your GitHub bio, else TAGLINE
+  * location        = your GitHub location, else LOCATION
 
 Usage:
     python scripts/generate_room.py            # live data from GitHub
@@ -34,23 +41,24 @@ from xml.sax.saxutils import escape
 
 # ---------------------------------------------------------------- settings --
 USERNAME = "IoanaPreda"
-DISPLAY_NAME = "Ioana Preda"
-SUBTITLE = "Data scientist · London"
-FEATURED = ["credible-passer", "runners-injury", "plant-watering-system"]
-# Titles for the frames and cards. "frame" is how the name breaks inside the
-# small wall frame (one entry per line).
+DISPLAY_NAME = "Ioana Preda"   # set to None to use the name on your GitHub profile
+ROLE = "Data scientist"
+LOCATION = "London"            # used when your GitHub profile has no location
+TAGLINE = ("Data scientist turning clinical lab data into pipelines people can trust. "
+           "Sports analytics and ESP32 tinkering on the side.")  # used when you have no GitHub bio
+FEATURED = ["credible-passer", "runners-injury", "plant-watering-system"]  # used when nothing is pinned
+README = Path(__file__).resolve().parent.parent / "README.md"
+# Optional per-repo extras: a nicer "title", and a "description" used only
+# while the repo has no description on GitHub.
 OVERRIDES = {
     "credible-passer": {
-        "frame": ["credible-", "passer"],
         "description": "Rates passers in women's football by completion above expectation, with honest uncertainty on every rating.",
     },
     "runners-injury": {
         "title": "RunSignal",
-        "frame": ["Run-", "Signal"],
         "description": "Injury-risk analytics for runners: wearable, wellness and food-photo data in, a daily readiness score out.",
     },
     "plant-watering-system": {
-        "frame": ["plant-", "watering"],
         "description": "ESP32 firmware and an Android app for remote soil-moisture monitoring and pump control over MQTT.",
     },
 }
@@ -117,16 +125,23 @@ def fetch_live() -> dict:
     repos = json.loads(_get(f"{api}/users/{USERNAME}/repos?per_page=100&type=owner", token))
     repos = [r for r in repos if r["name"] != USERNAME and not r.get("archived")]
 
-    days = None
-    if token:  # contribution calendar via GraphQL
-        q = {"query": "query($l:String!){user(login:$l){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}",
+    days, pinned = None, []
+    if token:  # contribution calendar + pinned repos via GraphQL
+        q = {"query": "query($l:String!){user(login:$l){"
+                      "pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{name owner{login}}}}"
+                      "contributionsCollection{contributionCalendar{weeks{contributionDays{contributionCount}}}}}}",
              "variables": {"l": USERNAME}}
         try:
             res = json.loads(_get("https://api.github.com/graphql", token, json.dumps(q).encode()))
-            weeks = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+            if res.get("errors"):
+                print("GraphQL errors:", res["errors"], file=sys.stderr)
+            u = res["data"]["user"]
+            weeks = u["contributionsCollection"]["contributionCalendar"]["weeks"]
             days = [d["contributionCount"] for w in weeks for d in w["contributionDays"]][-30:]
+            pinned = [n["name"] for n in u["pinnedItems"]["nodes"]
+                      if n and n["owner"]["login"].lower() == USERNAME.lower()]
         except Exception as e:
-            print("GraphQL calendar unavailable:", e, file=sys.stderr)
+            print("GraphQL unavailable:", e, file=sys.stderr)
     if days is None:
         days = [0] * 30
         try:
@@ -141,7 +156,9 @@ def fetch_live() -> dict:
             print("Events unavailable:", e, file=sys.stderr)
 
     return dict(
-        followers=user.get("followers", 0),
+        name=user.get("name"), bio=(user.get("bio") or "").strip(),
+        location=(user.get("location") or "").strip(),
+        followers=user.get("followers", 0), pinned=pinned,
         repos=[dict(name=r["name"], stars=r["stargazers_count"], forks=r["forks_count"],
                     language=r["language"], description=r["description"] or "", fork=r["fork"])
                for r in repos],
@@ -152,7 +169,7 @@ def fetch_live() -> dict:
 def sample_data() -> dict:
     rnd = random.Random(7)
     return dict(
-        followers=12,
+        name=None, bio="", location="", followers=12, pinned=[],
         repos=[
             dict(name="credible-passer", stars=3, forks=0, language="Python", description="", fork=False),
             dict(name="runners-injury", stars=2, forks=1, language="Python", description="", fork=False),
@@ -182,6 +199,49 @@ def _wrap(text: str, width: int, max_lines: int) -> list[str]:
 
 def _title(name: str) -> str:
     return OVERRIDES.get(name, {}).get("title", name)
+
+
+def _description(repo: dict) -> str:
+    return (repo.get("description") or OVERRIDES.get(repo["name"], {}).get("description")
+            or "No description yet.")
+
+
+def _frame_lines(title: str) -> list[str]:
+    """Break a repo title into at most 3 short lines for a small wall frame."""
+    parts = [p for p in title.replace("_", "-").split("-") if p]
+    if len(parts) == 1 and len(title) > 9:  # CamelCase or one long word
+        cut = next((i for i in range(len(title) - 1, 0, -1) if title[i].isupper() and i <= 9), 9)
+        parts = [title[:cut], title[cut:]]
+        return [parts[0] + ("-" if not title[cut].isupper() else ""), parts[1]][:3]
+    lines: list[str] = []
+    for i, part in enumerate(parts):
+        piece = part + ("-" if i < len(parts) - 1 else "")
+        if lines and len(lines[-1]) + len(piece) <= 9:
+            lines[-1] += piece
+        else:
+            lines.append(piece)
+    if len(lines) > 3:
+        lines = lines[:3]
+        lines[-1] = lines[-1].rstrip("-") + "…"
+    return lines
+
+
+def featured_repos(data: dict) -> list[dict]:
+    """Pinned repos first, then FEATURED, then the most starred of the rest."""
+    by_name = {r["name"]: r for r in data["repos"]}
+    names = [n for n in data.get("pinned", []) if n in by_name]
+    if not names:
+        names = [n for n in FEATURED if n in by_name]
+    rest = sorted((r for r in data["repos"] if not r["fork"] and r["name"] not in names),
+                  key=lambda r: (-r["stars"], r["name"]))
+    names += [r["name"] for r in rest]
+    return [by_name[n] for n in names[:3]]
+
+
+def identity(data: dict) -> tuple[str, str, str]:
+    name = DISPLAY_NAME or data.get("name") or USERNAME
+    subtitle = " · ".join(p for p in (ROLE, data.get("location") or LOCATION) if p)
+    return name, subtitle, data.get("bio") or TAGLINE
 
 
 # ---------------------------------------------------------------- the room --
@@ -248,11 +308,12 @@ def _frames(t: dict, repos: list[dict]) -> list[str]:
     o = []
     slots = [(310, 70, 69, 91, t["f1"]), (395, 88, 90, 89, t["f2"]), (500, 75, 68, 93, t["f3"])]
     for (x, y, w, h, fill), repo in zip(slots, repos):
-        lines = OVERRIDES.get(repo["name"], {}).get("frame") or textwrap.wrap(_title(repo["name"]), 9)[:3]
+        lines = _frame_lines(_title(repo["name"]))
+        size = min(12.5, 66 / (0.64 * max(len(l) for l in lines)))
         o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{t["frame"]}" stroke-width="5.5"/>')
         cy = y + h / 2 - (len(lines) - 1) * 7.5 + 4
         for i, line in enumerate(lines):
-            o.append(f'<text x="{x + w / 2:.1f}" y="{cy + i * 15:.1f}" font-family="{SERIF}" font-size="12.5" '
+            o.append(f'<text x="{x + w / 2:.1f}" y="{cy + i * 15:.1f}" font-family="{SERIF}" font-size="{size:.1f}" '
                      f'font-weight="700" text-anchor="middle" fill="#2a1c13">{escape(line)}</text>')
     return o
 
@@ -419,7 +480,7 @@ def room(data: dict, theme: str, now: dt.datetime) -> str:
     t = THEMES[theme]
     night = theme == "dark"
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-         f'aria-label="{escape(DISPLAY_NAME)} coding on a laptop in a cosy room">',
+         f'aria-label="{escape(identity(data)[0])} coding on a laptop in a cosy room">',
          f"<style>{CSS}</style>",
          '<defs>'
          f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{t["sky_top"]}"/><stop offset="1" stop-color="{t["sky_bottom"]}"/></linearGradient>'
@@ -436,17 +497,16 @@ def room(data: dict, theme: str, now: dt.datetime) -> str:
     for x in range(128, W, 128):
         o.append(f'<rect x="{x}" y="{FLOOR_Y + 14}" width="2" height="{H - FLOOR_Y}" fill="{t["floor_line"]}"/>')
 
-    o.append(f'<text x="26" y="44" font-family="{SERIF}" font-size="30" font-weight="700" fill="{t["ink"]}">{escape(DISPLAY_NAME)}</text>')
-    o.append(f'<text x="27" y="68" font-family="{SANS}" font-size="15" fill="{t["sub"]}">{escape(SUBTITLE)}</text>')
+    name, subtitle, _ = identity(data)
+    o.append(f'<text x="26" y="44" font-family="{SERIF}" font-size="30" font-weight="700" fill="{t["ink"]}">{escape(name)}</text>')
+    o.append(f'<text x="27" y="68" font-family="{SANS}" font-size="15" fill="{t["sub"]}">{escape(subtitle)}</text>')
     handle = f"@{USERNAME}"
     pw = 24 + len(handle) * 8.2
     o.append(f'<rect x="{W - 24 - pw:.0f}" y="22" width="{pw:.0f}" height="34" rx="17" fill="{t["pill"]}" stroke="{t["wall_line"]}"/>'
              f'<text x="{W - 24 - pw / 2:.0f}" y="44" font-family="{SANS}" font-size="14" font-weight="600" text-anchor="middle" fill="{t["ink"]}">{escape(handle)}</text>')
 
-    by_name = {r["name"]: r for r in data["repos"]}
-    featured = [by_name.get(n) or dict(name=n) for n in FEATURED]
     o += _window(t, night)
-    o += _frames(t, featured)
+    o += _frames(t, featured_repos(data))
     o += _clock(t, now)
     o += _shelves(t, data)
     o += _desk_and_floor(t, data)
@@ -466,8 +526,7 @@ def frame_card(idx: int, repo: dict, theme: str) -> str:
     t = THEMES[theme]
     CW, CH = 400, 290
     fill = (t["f1"], t["f2"], t["f3"])[(idx - 1) % 3]
-    ov = OVERRIDES.get(repo["name"], {})
-    desc = ov.get("description") or repo.get("description") or "No description yet."
+    desc = _description(repo)
     col = LANG.get(repo.get("language"), LANG[None])
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CW} {CH}" width="{CW}" height="{CH}">',
          f'<rect width="{CW}" height="{CH}" rx="18" fill="{t["card_bg"]}"/>',
@@ -486,17 +545,51 @@ def frame_card(idx: int, repo: dict, theme: str) -> str:
 
 
 # -------------------------------------------------------------------- main --
+START, END = "<!-- room:start -->", "<!-- room:end -->"
+
+
+def readme_block(data: dict) -> str:
+    name, subtitle, tagline = identity(data)
+    featured = featured_repos(data)
+    lines = [START, "<!-- Written by scripts/generate_room.py: edits inside this block are overwritten. -->",
+             "<picture>",
+             '  <source media="(prefers-color-scheme: dark)" srcset="assets/room-dark.svg" />',
+             f'  <img src="assets/room-light.svg" width="100%" alt="{escape(name)}, {escape(subtitle)}, coding on a laptop '
+             'in a cosy room. The picture frames on the wall are her projects and the books on the shelf are her repositories." />',
+             "</picture>", "", '<p align="center">', f"  {escape(tagline)}", "</p>", ""]
+    for i, repo in enumerate(featured, 1):
+        alt = f"{_title(repo['name'])}: {_description(repo)}"
+        lines += [f'<a href="https://github.com/{USERNAME}/{repo["name"]}"><picture>',
+                  f'  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-{i}-dark.svg" />',
+                  f'  <img src="assets/frame-{i}-light.svg" width="32%" alt="{escape(alt, {chr(34): "&quot;"})}" />',
+                  "</picture></a>"]
+    lines.append(END)
+    return "\n".join(lines)
+
+
+def update_readme(data: dict) -> None:
+    text = README.read_text(encoding="utf-8") if README.exists() else ""
+    block = readme_block(data)
+    if START in text and END in text:
+        head, rest = text.split(START, 1)
+        text = head + block + rest.split(END, 1)[1]
+    else:
+        text = block + "\n\n" + text
+    README.write_text(text, encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     data = sample_data() if "--offline" in sys.argv else fetch_live()
     now = dt.datetime.now(dt.timezone.utc)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    by_name = {r["name"]: r for r in data["repos"]}
     for theme in THEMES:
         (OUT_DIR / f"room-{theme}.svg").write_text(room(data, theme, now), encoding="utf-8")
-        for i, name in enumerate(FEATURED, 1):
-            repo = by_name.get(name) or dict(name=name)
+        for i, repo in enumerate(featured_repos(data), 1):
             (OUT_DIR / f"frame-{i}-{theme}.svg").write_text(frame_card(i, repo, theme), encoding="utf-8")
     print(f"Wrote SVGs to {OUT_DIR}")
+    if "--offline" not in sys.argv:
+        update_readme(data)
+        print(f"Updated {README.name}")
 
 
 if __name__ == "__main__":
