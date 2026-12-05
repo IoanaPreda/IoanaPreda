@@ -113,7 +113,7 @@ SKIES = {  # (day top, day bottom, night top, night bottom)
     "snow": ("#c9d6e2", "#f1f2f2", "#1d2538", "#4a5470"),
     "fog": ("#d3d6d5", "#ece8e0", "#262a33", "#454a55"),
 }
-# The character: fair skin, dark brown hair, cream hoodie, round glasses.
+# The character: fair skin, dark brown hair, cream hoodie.
 SKIN, SKIN_SHADE, BLUSH = "#f8dcc8", "#ecc3a9", "#f0a493"
 HAIR, HAIR_HI = "#43281a", "#6a3f2a"
 HOODIE, HOODIE_SHADE, HOODIE_ARM = "#eee5d3", "#d9cdb5", "#e4d9c3"
@@ -515,6 +515,7 @@ ROOM_CSS = """
 @keyframes type { from { transform: translateY(0); } to { transform: translateY(-2px); } }
 .tail { transform-box: fill-box; transform-origin: 0% 100%; animation: swish 2.4s ease-in-out infinite alternate; }
 @keyframes swish { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+.wag { animation-duration: .45s; }
 .breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite alternate; }
 @keyframes breathe { from { transform: scaleY(1); } to { transform: scaleY(1.06); } }
 .zz { animation: zz 4s ease-out infinite; }
@@ -743,24 +744,37 @@ def _desk_and_floor(t: dict, night: bool) -> list[str]:
     return o
 
 
-def _cat(night: bool) -> list[str]:
+DOG, DOG_LIGHT, DOG_EAR = "#c98d55", "#ecc99c", "#8a5a35"
+
+
+def _dog(night: bool) -> list[str]:
     if night:  # curled up asleep on the rug
-        return ['<g class="breathe"><ellipse cx="852" cy="526" rx="32" ry="15" fill="#d9a26b"/>'
-                '<path d="M882,530 C892,540 860,548 832,540" fill="none" stroke="#c98d55" stroke-width="7" stroke-linecap="round"/></g>'
-                '<circle cx="829" cy="518" r="13" fill="#d9a26b"/>'
-                '<path d="M818,512 L817,498 L828,507 Z M836,508 L842,496 L842,512 Z" fill="#d9a26b"/>'
-                '<path d="M821,519 q3,3 6,0 M831,519 q3,3 6,0" fill="none" stroke="#2a1c13" stroke-width="1.5" stroke-linecap="round"/>'
+        return ['<g class="breathe"><ellipse cx="852" cy="526" rx="32" ry="15" fill="' + DOG + '"/>'
+                '<ellipse cx="856" cy="531" rx="18" ry="7" fill="' + DOG_LIGHT + '"/>'
+                '<path d="M882,528 C894,538 866,546 838,540" fill="none" stroke="' + DOG + '" stroke-width="7" stroke-linecap="round"/></g>'
+                '<circle cx="830" cy="519" r="13" fill="' + DOG + '"/>'
+                '<ellipse cx="819" cy="525" rx="7" ry="5" fill="' + DOG_LIGHT + '"/>'
+                '<ellipse cx="814" cy="523" rx="2.6" ry="2" fill="#2a1c13"/>'
+                '<path d="M823,518 q3,3 6,0" fill="none" stroke="#2a1c13" stroke-width="1.5" stroke-linecap="round"/>'
+                '<path d="M832,508 C844,507 846,524 840,532 C834,530 832,520 831,510 Z" fill="' + DOG_EAR + '"/>'
+                '<rect x="840" y="518" width="5" height="14" rx="2.5" fill="#d9583b" transform="rotate(-12 842 525)"/>'
                 f'<text class="zz" x="846" y="500" font-family="{HAND}" font-size="13" font-weight="700" fill="#bcab9a">z</text>'
                 f'<text class="zz zz2" x="846" y="500" font-family="{HAND}" font-size="10" font-weight="700" fill="#bcab9a">z</text>']
-    return ['<path class="tail" d="M868,522 C890,520 896,500 886,488" fill="none" stroke="#c98d55" stroke-width="7" stroke-linecap="round"/>',
-            '<ellipse cx="850" cy="514" rx="26" ry="21" fill="#d9a26b"/>'
-            '<ellipse cx="850" cy="522" rx="15" ry="9" fill="#e7bb8a"/>'
-            '<path d="M836,482 L834,462 L848,474 Z M864,482 L866,462 L852,474 Z" fill="#d9a26b"/>'
-            '<path d="M838,476 L837,467 L844,473 Z M862,476 L863,467 L856,473 Z" fill="#f0b9a1"/>'
-            '<circle cx="850" cy="486" r="16" fill="#d9a26b"/>'
-            '<g class="eyes"><circle cx="844" cy="485" r="2.1" fill="#2a1c13"/><circle cx="856" cy="485" r="2.1" fill="#2a1c13"/></g>'
-            '<path d="M847,492 Q850,495 853,492" fill="none" stroke="#2a1c13" stroke-width="1.5" stroke-linecap="round"/>'
-            '<rect x="838" y="526" width="24" height="3" rx="1.5" fill="#c98d55"/>']
+    return [f'<path class="tail wag" d="M872,520 C888,516 894,502 890,490" fill="none" stroke="{DOG}" stroke-width="7" stroke-linecap="round"/>',
+            f'<ellipse cx="850" cy="514" rx="26" ry="21" fill="{DOG}"/>'
+            f'<ellipse cx="850" cy="519" rx="14" ry="12" fill="{DOG_LIGHT}"/>'
+            f'<rect x="836" y="516" width="10" height="16" rx="5" fill="{DOG}"/><rect x="854" y="516" width="10" height="16" rx="5" fill="{DOG}"/>'
+            f'<ellipse cx="841" cy="531" rx="6.5" ry="3.5" fill="{DOG_LIGHT}"/><ellipse cx="859" cy="531" rx="6.5" ry="3.5" fill="{DOG_LIGHT}"/>'
+            f'<circle cx="850" cy="482" r="16" fill="{DOG}"/>'
+            f'<path d="M838,470 C826,470 822,488 828,498 C835,497 839,486 840,474 Z" fill="{DOG_EAR}"/>'
+            f'<path d="M862,470 C874,470 878,488 872,498 C865,497 861,486 860,474 Z" fill="{DOG_EAR}"/>'
+            f'<ellipse cx="850" cy="491" rx="9" ry="6.5" fill="{DOG_LIGHT}"/>'
+            '<ellipse cx="852" cy="498" rx="2.8" ry="3.4" fill="#f08a8a"/>'
+            '<ellipse cx="850" cy="487" rx="3.6" ry="2.6" fill="#2a1c13"/>'
+            '<path d="M850,489.5 v3 M846,492 q4,3 8,0" fill="none" stroke="#2a1c13" stroke-width="1.4" stroke-linecap="round"/>'
+            '<g class="eyes"><circle cx="843" cy="478" r="2.2" fill="#2a1c13"/><circle cx="857" cy="478" r="2.2" fill="#2a1c13"/></g>'
+            '<path d="M836,499 Q850,505 864,499" fill="none" stroke="#d9583b" stroke-width="4" stroke-linecap="round"/>'
+            '<circle cx="850" cy="505" r="2.8" fill="#f3c74b"/>']
 
 
 def _character() -> list[str]:
@@ -791,9 +805,6 @@ def _character() -> list[str]:
     o.append(f'<path d="M491,192 Q499,187 507,191 M517,191 Q525,187 533,192" fill="none" stroke="{HAIR}" stroke-width="2.4" stroke-linecap="round"/>')
     o.append('<path d="M512,210 Q508.5,217 513,218.5" fill="none" stroke="#d9a58a" stroke-width="1.7" stroke-linecap="round"/>')
     o.append('<path d="M503,226 Q512,233 521,226" fill="none" stroke="#b5574a" stroke-width="2.2" stroke-linecap="round"/>')
-    o.append('<g fill="#ffffff" fill-opacity=".14" stroke="#3a2a1f" stroke-width="2">'
-             '<circle cx="499" cy="206" r="10.5"/><circle cx="525" cy="206" r="10.5"/></g>'
-             '<path d="M509.5,205 Q512,202 514.5,205 M488.5,204 L479,201 M535.5,204 L545,201" fill="none" stroke="#3a2a1f" stroke-width="2"/>')
     o.append(f'<path d="M476,214 C468,168 490,148 514,148 C542,148 560,168 550,214 C548,196 542,184 532,176 '
              f'C520,186 500,186 488,194 C482,200 478,206 476,214 Z" fill="{HAIR}"/>')
     o.append(f'<path d="M500,156 C514,152 530,155 540,164" fill="none" stroke="{HAIR_HI}" stroke-width="3" stroke-linecap="round" opacity=".8"/>')
@@ -855,7 +866,7 @@ def room(data: dict, theme: str) -> str:
     o += _corkboard(t, stats)
     o += _floor_plant(t, stats)
     o += _desk_and_floor(t, night)
-    o += _cat(night)
+    o += _dog(night)
     o += _character()
     o.append(f'<rect width="{W}" height="{H}" fill="url(#shade)"/>')
 

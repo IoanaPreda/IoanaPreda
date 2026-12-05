@@ -1,10 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 290" width="400" height="290">
-<rect width="400" height="290" rx="18" fill="#f7f0e6"/>
-<rect x="22" y="22" width="356" height="246" fill="#e3dff5" stroke="#3a2a1f" stroke-width="9"/>
-<text x="46" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.5" fill="#6b5847">FRAME 03</text>
-<text x="46" y="104" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'DejaVu Serif', serif" font-size="25" font-weight="700" fill="#2a1c13">credible-passer</text>
-<text x="46" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3d2c20">Rates passers in women's football by</text>
-<text x="46" y="161" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3d2c20">completion above expectation, with</text>
-<text x="46" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#3d2c20">honest uncertainty on every rating.</text>
-<circle cx="52" cy="239" r="6" fill="#e34c26"/><text x="64" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3d2c20">HTML</text><text x="354" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="end" fill="#3d2c20">★ 0   ⑂ 0</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" rx="18" fill="#f7f0e6"/>
+<rect x="22" y="22" width="356" height="256" fill="#e3dff5" stroke="#3a2a1f" stroke-width="9"/>
+<rect x="42" y="42" width="70" height="90" rx="4" fill="#ffffff" opacity=".45"/>
+<g transform="translate(44.0,44.0) scale(1.100)"><path d="M30,56 C30,46 30,40 30,32" stroke="#3f7a4b" stroke-width="2" fill="none"/><ellipse cx="22" cy="40" rx="9" ry="4.5" transform="rotate(-30 22 40)" fill="#5f9e69"/><ellipse cx="38" cy="36" rx="9" ry="4.5" transform="rotate(25 38 36)" fill="#4f8a5b"/><ellipse cx="30" cy="28" rx="4.5" ry="8" fill="#5f9e69"/><path d="M19,56 h22 l-3,16 h-16 Z" fill="#c8613f"/><rect x="17" y="53" width="26" height="5" rx="1.5" fill="#b4532f"/><path d="M47,10 C47,10 41,18 41,22 a6,6 0 0 0 12,0 C53,18 47,10 47,10 Z" fill="#5aa9e6"/><g fill="none" stroke="#2a1c13" stroke-width="1.6" stroke-linecap="round"><path d="M8,24 a10,10 0 0 1 14,0"/><path d="M11,28 a5.5,5.5 0 0 1 8,0"/></g><circle cx="15" cy="31" r="1.6" fill="#2a1c13"/></g>
+<text x="128" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.5" fill="#6b5847">PROJECT · 03</text>
+<text x="128" y="96" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'DejaVu Serif', serif" font-size="17.1" font-weight="700" fill="#2a1c13">Plant watering system</text>
+<text x="128" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#6b5847">plant-watering-system</text>
+<text x="44" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#3d2c20">ESP32 firmware and an Android companion</text>
+<text x="44" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#3d2c20">app for remote soil-moisture monitoring</text>
+<text x="44" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#3d2c20">and pump control over MQTT.</text>
+<defs><clipPath id="lb"><rect x="44" y="240" width="312" height="7" rx="3.5"/></clipPath></defs><g clip-path="url(#lb)"><rect x="44" y="240" width="312" height="7" fill="#000" opacity=".08"/>
+<rect x="44.0" y="240" width="221.7" height="7" fill="#A97BFF"/>
+<rect x="265.7" y="240" width="90.3" height="7" fill="#f34b7d"/>
+</g>
+<circle cx="49" cy="263" r="5" fill="#A97BFF"/><text x="59" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#3d2c20">Kotlin 71%</text>
+<circle cx="148" cy="263" r="5" fill="#f34b7d"/><text x="158" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#3d2c20">C++ 29%</text>
+<text x="356" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end" fill="#3d2c20">14 commits</text>
 </svg>

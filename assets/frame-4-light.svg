@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" rx="18" fill="#f7f0e6"/>
+<rect x="22" y="22" width="356" height="256" fill="#f8e6c8" stroke="#3a2a1f" stroke-width="9"/>
+<rect x="42" y="42" width="70" height="90" rx="4" fill="#ffffff" opacity=".45"/>
+<g transform="translate(44.0,44.0) scale(1.100)"><text x="30" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" text-anchor="middle" fill="#2a1c13">&lt;/&gt;</text></g>
+<text x="128" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.5" fill="#6b5847">FORK · 04</text>
+<text x="128" y="96" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'DejaVu Serif', serif" font-size="17.9" font-weight="700" fill="#2a1c13">JavaScript Exercises</text>
+<text x="128" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#6b5847">forked from TheOdinProject</text>
+<text x="44" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#3d2c20">These JavaScript exercises are intended to</text>
+<text x="44" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#3d2c20">complement the JavaScript content on The</text>
+<text x="44" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#3d2c20">Odin Project (TOP).</text>
+</svg>
