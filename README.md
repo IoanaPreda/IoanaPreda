@@ -2,18 +2,18 @@
 <!-- Written by scripts/generate_room.py: edits inside this block are overwritten. -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/room-dark.svg" />
-  <img src="assets/room-light.svg" width="100%" alt="Ioana Preda, Data scientist · London, coding on a laptop in a cosy room. The picture frames on the wall are her projects and the books on the shelf are her repositories." />
+  <img src="assets/room-light.svg" width="100%" alt="Ioana Preda, Data, product &amp; delivery · London, coding on a laptop in a cosy room. The picture frames on the wall are her projects and the books on the shelf are her repositories." />
 </picture>
 
 <img src="assets/terminal.svg" width="100%" alt="A terminal typing out Ioana Preda's latest commits, contribution calendar and languages." />
 
-<a href="https://github.com/IoanaPreda/runners-injury"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-1-dark.svg" />
-  <img src="assets/frame-1-light.svg" width="32%" alt="RunSignal: Injury-risk analytics for runners: wearable, wellness and food-photo data turned into a daily readiness score. " />
-</picture></a>
 <a href="https://github.com/IoanaPreda/plant-watering-system"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-1-dark.svg" />
+  <img src="assets/frame-1-light.svg" width="32%" alt="Plant watering system: ESP32 firmware and an Android app to monitor soil moisture and run a water pump remotely over MQTT, with TLS and a pump-on safety cutoff." />
+</picture></a>
+<a href="https://github.com/IoanaPreda/runners-injury"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/frame-2-dark.svg" />
-  <img src="assets/frame-2-light.svg" width="32%" alt="Plant watering system: ESP32 firmware and an Android app to monitor soil moisture and run a water pump remotely over MQTT, with TLS and a pump-on safety cutoff." />
+  <img src="assets/frame-2-light.svg" width="32%" alt="RunSignal: Injury-risk analytics for runners: wearable, wellness and food-photo data turned into a daily readiness score. " />
 </picture></a>
 <a href="https://github.com/IoanaPreda/credible-passer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/frame-3-dark.svg" />
