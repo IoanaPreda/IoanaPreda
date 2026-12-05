@@ -50,11 +50,11 @@ from xml.sax.saxutils import escape
 # ---------------------------------------------------------------- settings --
 USERNAME = "IoanaPreda"
 DISPLAY_NAME = "Ioana Preda"   # set to None to use the name on your GitHub profile
-ROLE = "Data scientist"
+ROLE = "Data, product & delivery"
 LOCATION = "London"            # used when your GitHub profile has no location
 WEATHER_AT = (51.51, -0.13)    # what the window looks out on (London)
-TAGLINE = ("Data scientist turning clinical lab data into pipelines people can trust. "
-           "Sports analytics and ESP32 tinkering on the side.")  # used when you have no GitHub bio
+TAGLINE = ("I take problems from a vague question to a shipped tool: scoping it, building the data "
+           "behind it, and making sure people trust and use it. Sports analytics and ESP32 tinkering on the side.")  # used when you have no GitHub bio
 FEATURED = ["credible-passer", "runners-injury", "plant-watering-system"]  # used when nothing is pinned
 # Optional per-repo extras. Everything else comes from GitHub.
 #   "art":         the picture in its frame: football, pulse, plant, chart or code
@@ -933,7 +933,7 @@ def terminal(data: dict) -> str:
     prompt_line("whoami")
     out(f'<text x="{X}" y="{y[0]}" font-family="{MONO}" font-size="{FS}" fill="{T["text"]}" font-weight="700">'
         f'{escape(name)}<tspan fill="{T["dim"]}" font-weight="400">  ·  {escape(subtitle)}</tspan></text>')
-    for line in _wrap(tagline, 96, 2):
+    for line in _wrap(tagline, 96, 3):
         out(f'<text x="{X}" y="{y[0]}" font-family="{MONO}" font-size="{FS}" fill="{T["dim"]}">{escape(line)}</text>')
     y[0] += 18
 
