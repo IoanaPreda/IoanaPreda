@@ -7,17 +7,17 @@
 
 <img src="assets/terminal.svg" width="100%" alt="A terminal typing out Ioana Preda's latest commits, contribution calendar and languages." />
 
-<a href="https://github.com/IoanaPreda/credible-passer"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-1-dark.svg" />
-  <img src="assets/frame-1-light.svg" width="32%" alt="credible-passer: Rate passers in women's football by completion above expectation, with calibrated probabilities and proper uncertainty on every rating." />
-</picture></a>
 <a href="https://github.com/IoanaPreda/runners-injury"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-2-dark.svg" />
-  <img src="assets/frame-2-light.svg" width="32%" alt="RunSignal: An end-to-end data platform that turns raw wearable, wellness, and food-photo data into a daily injury-risk readiness score for a squad of runners." />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-1-dark.svg" />
+  <img src="assets/frame-1-light.svg" width="32%" alt="RunSignal: Injury-risk analytics for runners: wearable, wellness and food-photo data turned into a daily readiness score. " />
 </picture></a>
 <a href="https://github.com/IoanaPreda/plant-watering-system"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/frame-2-dark.svg" />
+  <img src="assets/frame-2-light.svg" width="32%" alt="Plant watering system: ESP32 firmware and an Android app to monitor soil moisture and run a water pump remotely over MQTT, with TLS and a pump-on safety cutoff." />
+</picture></a>
+<a href="https://github.com/IoanaPreda/credible-passer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/frame-3-dark.svg" />
-  <img src="assets/frame-3-light.svg" width="32%" alt="Plant watering system: ESP32 firmware and an Android companion app for remote soil-moisture monitoring and pump control over MQTT." />
+  <img src="assets/frame-3-light.svg" width="32%" alt="credible-passer: Rates passers in women's football by completion above expected (xPass), with empirical-Bayes shrinkage and a credible interval on every rating." />
 </picture></a>
 <a href="https://github.com/IoanaPreda/javascript-exercises"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/frame-4-dark.svg" />
